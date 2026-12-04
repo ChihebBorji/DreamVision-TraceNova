@@ -185,7 +185,20 @@ def fetch_events(
     except (
         httpx.HTTPError, ValueError,
         KeyError, TypeError
-    ):
+    ) as exc:
+        import sys
+        status = (
+            exc.response.status_code
+            if isinstance(exc, httpx.HTTPStatusError)
+            else "N/A"
+        )
+        print(
+            f"TRACENOVA_LOKI_READ_FAILED "
+            f"type={type(exc).__name__} "
+            f"status={status}",
+            file=sys.stderr,
+            flush=True
+        )
         raise HTTPException(
             503, "Log storage unavailable"
         )

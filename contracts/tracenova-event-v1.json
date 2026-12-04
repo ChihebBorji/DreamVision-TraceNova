@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TraceNova event v1 (backend and browser)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "event_id",
+    "timestamp",
+    "project",
+    "environment",
+    "service",
+    "component",
+    "level",
+    "error_code",
+    "message",
+    "event_type",
+    "trace_id",
+    "method",
+    "route",
+    "http_status",
+    "duration_ms"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "trace_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "project": {
+      "const": "dreamvision"
+    },
+    "environment": {
+      "enum": [
+        "development",
+        "production"
+      ]
+    },
+    "service": {
+      "enum": [
+        "backend",
+        "frontend"
+      ]
+    },
+    "component": {
+      "enum": [
+        "database",
+        "application",
+        "api",
+        "browser"
+      ]
+    },
+    "level": {
+      "enum": [
+        "INFO",
+        "WARNING",
+        "ERROR"
+      ]
+    },
+    "error_code": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "exception",
+        "http_request",
+        "browser_error"
+      ]
+    },
+    "method": {
+      "type": "string"
+    },
+    "route": {
+      "type": "string"
+    },
+    "http_status": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 599
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "duration_ms": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

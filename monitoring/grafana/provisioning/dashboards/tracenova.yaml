@@ -1,0 +1,15 @@
+apiVersion: 1
+
+providers:
+  - name: TraceNova Dashboards
+    orgId: 1
+    folder: TraceNova
+    folderUid: tracenova
+    type: file
+    disableDeletion: true
+    updateIntervalSeconds: 30
+    allowUiUpdates: false
+
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false

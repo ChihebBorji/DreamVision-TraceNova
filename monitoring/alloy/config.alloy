@@ -1,0 +1,56 @@
+logging {
+  level  = "info"
+  format = "logfmt"
+}
+
+loki.source.file "tracenova" {
+  targets = [
+    {
+      __path__ = "/var/log/tracenova/tracenova.jsonl",
+      job      = "tracenova",
+    },
+  ]
+
+  forward_to    = [loki.process.tracenova.receiver]
+  tail_from_end = false
+  encoding      = "UTF-8"
+}
+
+loki.process "tracenova" {
+  forward_to = [loki.write.local.receiver]
+
+  stage.json {
+    expressions = {
+      timestamp   = "timestamp",
+      project     = "project",
+      environment = "environment",
+      service     = "service",
+      component   = "component",
+      level       = "level",
+      error_code  = "error_code",
+      trace_id    = "trace_id",
+    }
+  }
+
+  stage.timestamp {
+    source            = "timestamp"
+    format            = "RFC3339Nano"
+    action_on_failure = "skip"
+  }
+
+  stage.labels {
+    values = {
+      project     = "project",
+      environment = "environment",
+      service     = "service",
+      component   = "component",
+      level       = "level",
+    }
+  }
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

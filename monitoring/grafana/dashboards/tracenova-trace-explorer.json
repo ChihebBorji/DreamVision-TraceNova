@@ -1,0 +1,373 @@
+{
+  "id": null,
+  "uid": "tracenova-trace-explorer",
+  "title": "TraceNova - Trace Explorer",
+  "description": "Cross-layer error correlation using structured application logs.",
+  "tags": [
+    "tracenova",
+    "correlation",
+    "dreamvision",
+    "nuit-info-2026"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "version": 1,
+  "editable": false,
+  "refresh": "30s",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "annotations": {
+    "list": []
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "trace_id",
+        "label": "Trace ID",
+        "type": "textbox",
+        "description": "Enter a valid 32-character Trace ID.",
+        "hide": 0,
+        "query": "64baabf51b8b441dbbc00f46a42cb287",
+        "current": {
+          "text": "64baabf51b8b441dbbc00f46a42cb287",
+          "value": "64baabf51b8b441dbbc00f46a42cb287",
+          "selected": true
+        },
+        "options": [
+          {
+            "text": "64baabf51b8b441dbbc00f46a42cb287",
+            "value": "64baabf51b8b441dbbc00f46a42cb287",
+            "selected": true
+          }
+        ],
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "links": [
+    {
+      "title": "Application Overview",
+      "type": "link",
+      "url": "/d/tracenova-overview",
+      "includeVars": false,
+      "keepTime": true,
+      "targetBlank": false
+    }
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Correlated Errors",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "tracenova-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "tracenova-loki"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"tracenova\",level=\"ERROR\"} | json | trace_id=${trace_id:doublequote} | __error__=\"\"[$__range])) or vector(0)",
+          "queryType": "instant",
+          "legendFormat": "",
+          "hide": false
+        }
+      ],
+      "transparent": false,
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#EF4444"
+          },
+          "unit": "short",
+          "decimals": 0,
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 2,
+      "title": "Database Errors",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "tracenova-loki"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "tracenova-loki"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"tracenova\",level=\"ERROR\",component=\"database\"} | json | trace_id=${trace_id:doublequote} | __error__=\"\"[$__range])) or vector(0)",
+          "queryType": "instant",
+          "legendFormat": "",
+          "hide": false
+        }
+      ],
+      "transparent": false,
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#818CF8"
+          },
+          "unit": "short",
+          "decimals": 0,
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 3,
+      "title": "API Errors",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "tracenova-loki"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "tracenova-loki"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"tracenova\",level=\"ERROR\",component=\"api\"} | json | trace_id=${trace_id:doublequote} | __error__=\"\"[$__range])) or vector(0)",
+          "queryType": "instant",
+          "legendFormat": "",
+          "hide": false
+        }
+      ],
+      "transparent": false,
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#818CF8"
+          },
+          "unit": "short",
+          "decimals": 0,
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 4,
+      "title": "Browser Errors",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "tracenova-loki"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "tracenova-loki"
+          },
+          "editorMode": "code",
+          "expr": "sum(count_over_time({job=\"tracenova\",level=\"ERROR\",component=\"browser\"} | json | trace_id=${trace_id:doublequote} | __error__=\"\"[$__range])) or vector(0)",
+          "queryType": "instant",
+          "legendFormat": "",
+          "hide": false
+        }
+      ],
+      "transparent": false,
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#818CF8"
+          },
+          "unit": "short",
+          "decimals": 0,
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        },
+        "orientation": "auto",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 5,
+      "title": "Error Propagation Timeline",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "tracenova-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 11
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "tracenova-loki"
+          },
+          "editorMode": "code",
+          "expr": "{job=\"tracenova\",level=\"ERROR\"} | json | trace_id=${trace_id:doublequote} | __error__=\"\" | line_format \"{{.component}} | {{.error_code}} | {{.message}}\"",
+          "queryType": "range",
+          "legendFormat": "",
+          "hide": false,
+          "maxLines": 1000
+        }
+      ],
+      "transparent": false,
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "showCommonLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": false,
+        "enableLogDetails": true,
+        "sortOrder": "Ascending",
+        "dedupStrategy": "none"
+      },
+      "description": "Correlated errors ordered from oldest to newest."
+    },
+    {
+      "id": 6,
+      "title": "Correlated Raw Events",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "tracenova-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 24,
+        "h": 14
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "tracenova-loki"
+          },
+          "editorMode": "code",
+          "expr": "{job=\"tracenova\"} | json | trace_id=${trace_id:doublequote} | __error__=\"\"",
+          "queryType": "range",
+          "legendFormat": "",
+          "hide": false,
+          "maxLines": 1000
+        }
+      ],
+      "transparent": false,
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "showCommonLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Ascending",
+        "dedupStrategy": "none"
+      }
+    }
+  ]
+}
